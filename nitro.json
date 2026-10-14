@@ -1,0 +1,23 @@
+{
+  "cxxNamespace": ["nitrovitals"],
+  "ios": {
+    "iosModuleName": "NitroVitals"
+  },
+  "android": {
+    "androidNamespace": ["nitrovitals"],
+    "androidCxxLibName": "nitrovitals"
+  },
+  "autolinking": {
+    "NitroVitals": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "NitroVitals"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "NitroVitals"
+      }
+    }
+  },
+  "ignorePaths": ["node_modules"]
+}
