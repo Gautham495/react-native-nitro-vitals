@@ -50,11 +50,16 @@ namespace margelo::nitro::nitrovitals {
 
   public:
     // Properties
-    
+    std::shared_ptr<HybridMemoryProbeSpec> getMemory() override;
+    std::shared_ptr<HybridThermalProbeSpec> getThermal() override;
+    std::shared_ptr<HybridStorageProbeSpec> getStorage() override;
+    std::shared_ptr<HybridBatteryProbeSpec> getBattery() override;
+    std::shared_ptr<HybridNetworkProbeSpec> getNetwork() override;
 
   public:
     // Methods
-    double multiply(double a, double b) override;
+    VitalsSnapshot snapshot() override;
+    std::shared_ptr<Promise<VitalsSnapshot>> snapshotAsync(const std::optional<std::string>& storagePath) override;
 
   private:
     jni::global_ref<JHybridNitroVitalsSpec::JavaPart> _javaPart;

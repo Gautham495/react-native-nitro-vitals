@@ -8,18 +8,78 @@
 #pragma once
 
 // Forward declarations of C++ defined types
+// Forward declaration of `BatterySnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct BatterySnapshot; }
+// Forward declaration of `HybridBatteryProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridBatteryProbeSpec; }
+// Forward declaration of `HybridMemoryProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridMemoryProbeSpec; }
+// Forward declaration of `HybridNetworkProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridNetworkProbeSpec; }
 // Forward declaration of `HybridNitroVitalsSpec` to properly resolve imports.
 namespace margelo::nitro::nitrovitals { class HybridNitroVitalsSpec; }
+// Forward declaration of `HybridStorageProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridStorageProbeSpec; }
+// Forward declaration of `HybridThermalProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridThermalProbeSpec; }
+// Forward declaration of `KillReason` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { enum class KillReason; }
+// Forward declaration of `ListenerSubscription` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct ListenerSubscription; }
+// Forward declaration of `MemorySnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct MemorySnapshot; }
+// Forward declaration of `NetworkSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct NetworkSnapshot; }
+// Forward declaration of `NetworkType` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { enum class NetworkType; }
+// Forward declaration of `StorageSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct StorageSnapshot; }
+// Forward declaration of `ThermalSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct ThermalSnapshot; }
+// Forward declaration of `ThermalState` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { enum class ThermalState; }
+// Forward declaration of `VitalsSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct VitalsSnapshot; }
 
 // Forward declarations of Swift defined types
+// Forward declaration of `HybridBatteryProbeSpec_cxx` to properly resolve imports.
+namespace NitroVitals { class HybridBatteryProbeSpec_cxx; }
+// Forward declaration of `HybridMemoryProbeSpec_cxx` to properly resolve imports.
+namespace NitroVitals { class HybridMemoryProbeSpec_cxx; }
+// Forward declaration of `HybridNetworkProbeSpec_cxx` to properly resolve imports.
+namespace NitroVitals { class HybridNetworkProbeSpec_cxx; }
 // Forward declaration of `HybridNitroVitalsSpec_cxx` to properly resolve imports.
 namespace NitroVitals { class HybridNitroVitalsSpec_cxx; }
+// Forward declaration of `HybridStorageProbeSpec_cxx` to properly resolve imports.
+namespace NitroVitals { class HybridStorageProbeSpec_cxx; }
+// Forward declaration of `HybridThermalProbeSpec_cxx` to properly resolve imports.
+namespace NitroVitals { class HybridThermalProbeSpec_cxx; }
 
 // Include C++ defined types
+#include "BatterySnapshot.hpp"
+#include "HybridBatteryProbeSpec.hpp"
+#include "HybridMemoryProbeSpec.hpp"
+#include "HybridNetworkProbeSpec.hpp"
 #include "HybridNitroVitalsSpec.hpp"
+#include "HybridStorageProbeSpec.hpp"
+#include "HybridThermalProbeSpec.hpp"
+#include "KillReason.hpp"
+#include "ListenerSubscription.hpp"
+#include "MemorySnapshot.hpp"
+#include "NetworkSnapshot.hpp"
+#include "NetworkType.hpp"
+#include "StorageSnapshot.hpp"
+#include "ThermalSnapshot.hpp"
+#include "ThermalState.hpp"
+#include "VitalsSnapshot.hpp"
+#include <NitroModules/Promise.hpp>
+#include <NitroModules/PromiseHolder.hpp>
 #include <NitroModules/Result.hpp>
 #include <exception>
+#include <functional>
 #include <memory>
+#include <optional>
+#include <string>
 
 /**
  * Contains specialized versions of C++ templated types so they can be accessed from Swift,
@@ -27,6 +87,315 @@ namespace NitroVitals { class HybridNitroVitalsSpec_cxx; }
  */
 namespace margelo::nitro::nitrovitals::bridge::swift {
 
+  // pragma MARK: std::optional<double>
+  /**
+   * Specialized version of `std::optional<double>`.
+   */
+  using std__optional_double_ = std::optional<double>;
+  inline std::optional<double> create_std__optional_double_(const double& value) noexcept {
+    return std::optional<double>(value);
+  }
+  inline bool has_value_std__optional_double_(const std::optional<double>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline double get_std__optional_double_(const std::optional<double>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::function<void()>
+  /**
+   * Specialized version of `std::function<void()>`.
+   */
+  using Func_void = std::function<void()>;
+  /**
+   * Wrapper class for a `std::function<void()>`, this can be used from Swift.
+   */
+  class Func_void_Wrapper final {
+  public:
+    explicit Func_void_Wrapper(std::function<void()>&& func): _function(std::make_unique<std::function<void()>>(std::move(func))) {}
+    inline void call() const noexcept {
+      _function->operator()();
+    }
+  private:
+    std::unique_ptr<std::function<void()>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void create_Func_void(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_Wrapper wrap_Func_void(Func_void value) noexcept {
+    return Func_void_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::function<void(const BatterySnapshot& /* snapshot */)>
+  /**
+   * Specialized version of `std::function<void(const BatterySnapshot&)>`.
+   */
+  using Func_void_BatterySnapshot = std::function<void(const BatterySnapshot& /* snapshot */)>;
+  /**
+   * Wrapper class for a `std::function<void(const BatterySnapshot& / * snapshot * /)>`, this can be used from Swift.
+   */
+  class Func_void_BatterySnapshot_Wrapper final {
+  public:
+    explicit Func_void_BatterySnapshot_Wrapper(std::function<void(const BatterySnapshot& /* snapshot */)>&& func): _function(std::make_unique<std::function<void(const BatterySnapshot& /* snapshot */)>>(std::move(func))) {}
+    inline void call(BatterySnapshot snapshot) const noexcept {
+      _function->operator()(snapshot);
+    }
+  private:
+    std::unique_ptr<std::function<void(const BatterySnapshot& /* snapshot */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_BatterySnapshot create_Func_void_BatterySnapshot(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_BatterySnapshot_Wrapper wrap_Func_void_BatterySnapshot(Func_void_BatterySnapshot value) noexcept {
+    return Func_void_BatterySnapshot_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::shared_ptr<HybridBatteryProbeSpec>
+  /**
+   * Specialized version of `std::shared_ptr<HybridBatteryProbeSpec>`.
+   */
+  using std__shared_ptr_HybridBatteryProbeSpec_ = std::shared_ptr<HybridBatteryProbeSpec>;
+  std::shared_ptr<HybridBatteryProbeSpec> create_std__shared_ptr_HybridBatteryProbeSpec_(void* NON_NULL swiftUnsafePointer) noexcept;
+  void* NON_NULL get_std__shared_ptr_HybridBatteryProbeSpec_(std__shared_ptr_HybridBatteryProbeSpec_ cppType);
+  
+  // pragma MARK: std::weak_ptr<HybridBatteryProbeSpec>
+  using std__weak_ptr_HybridBatteryProbeSpec_ = std::weak_ptr<HybridBatteryProbeSpec>;
+  inline std__weak_ptr_HybridBatteryProbeSpec_ weakify_std__shared_ptr_HybridBatteryProbeSpec_(const std::shared_ptr<HybridBatteryProbeSpec>& strong) noexcept { return strong; }
+  
+  // pragma MARK: Result<BatterySnapshot>
+  using Result_BatterySnapshot_ = Result<BatterySnapshot>;
+  inline Result_BatterySnapshot_ create_Result_BatterySnapshot_(const BatterySnapshot& value) noexcept {
+    return Result<BatterySnapshot>::withValue(value);
+  }
+  inline Result_BatterySnapshot_ create_Result_BatterySnapshot_(const std::exception_ptr& error) noexcept {
+    return Result<BatterySnapshot>::withError(error);
+  }
+  
+  // pragma MARK: Result<ListenerSubscription>
+  using Result_ListenerSubscription_ = Result<ListenerSubscription>;
+  inline Result_ListenerSubscription_ create_Result_ListenerSubscription_(const ListenerSubscription& value) noexcept {
+    return Result<ListenerSubscription>::withValue(value);
+  }
+  inline Result_ListenerSubscription_ create_Result_ListenerSubscription_(const std::exception_ptr& error) noexcept {
+    return Result<ListenerSubscription>::withError(error);
+  }
+  
+  // pragma MARK: std::function<void(const MemorySnapshot& /* snapshot */)>
+  /**
+   * Specialized version of `std::function<void(const MemorySnapshot&)>`.
+   */
+  using Func_void_MemorySnapshot = std::function<void(const MemorySnapshot& /* snapshot */)>;
+  /**
+   * Wrapper class for a `std::function<void(const MemorySnapshot& / * snapshot * /)>`, this can be used from Swift.
+   */
+  class Func_void_MemorySnapshot_Wrapper final {
+  public:
+    explicit Func_void_MemorySnapshot_Wrapper(std::function<void(const MemorySnapshot& /* snapshot */)>&& func): _function(std::make_unique<std::function<void(const MemorySnapshot& /* snapshot */)>>(std::move(func))) {}
+    inline void call(MemorySnapshot snapshot) const noexcept {
+      _function->operator()(snapshot);
+    }
+  private:
+    std::unique_ptr<std::function<void(const MemorySnapshot& /* snapshot */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_MemorySnapshot create_Func_void_MemorySnapshot(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_MemorySnapshot_Wrapper wrap_Func_void_MemorySnapshot(Func_void_MemorySnapshot value) noexcept {
+    return Func_void_MemorySnapshot_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::optional<KillReason>
+  /**
+   * Specialized version of `std::optional<KillReason>`.
+   */
+  using std__optional_KillReason_ = std::optional<KillReason>;
+  inline std::optional<KillReason> create_std__optional_KillReason_(const KillReason& value) noexcept {
+    return std::optional<KillReason>(value);
+  }
+  inline bool has_value_std__optional_KillReason_(const std::optional<KillReason>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline KillReason get_std__optional_KillReason_(const std::optional<KillReason>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::shared_ptr<HybridMemoryProbeSpec>
+  /**
+   * Specialized version of `std::shared_ptr<HybridMemoryProbeSpec>`.
+   */
+  using std__shared_ptr_HybridMemoryProbeSpec_ = std::shared_ptr<HybridMemoryProbeSpec>;
+  std::shared_ptr<HybridMemoryProbeSpec> create_std__shared_ptr_HybridMemoryProbeSpec_(void* NON_NULL swiftUnsafePointer) noexcept;
+  void* NON_NULL get_std__shared_ptr_HybridMemoryProbeSpec_(std__shared_ptr_HybridMemoryProbeSpec_ cppType);
+  
+  // pragma MARK: std::weak_ptr<HybridMemoryProbeSpec>
+  using std__weak_ptr_HybridMemoryProbeSpec_ = std::weak_ptr<HybridMemoryProbeSpec>;
+  inline std__weak_ptr_HybridMemoryProbeSpec_ weakify_std__shared_ptr_HybridMemoryProbeSpec_(const std::shared_ptr<HybridMemoryProbeSpec>& strong) noexcept { return strong; }
+  
+  // pragma MARK: Result<MemorySnapshot>
+  using Result_MemorySnapshot_ = Result<MemorySnapshot>;
+  inline Result_MemorySnapshot_ create_Result_MemorySnapshot_(const MemorySnapshot& value) noexcept {
+    return Result<MemorySnapshot>::withValue(value);
+  }
+  inline Result_MemorySnapshot_ create_Result_MemorySnapshot_(const std::exception_ptr& error) noexcept {
+    return Result<MemorySnapshot>::withError(error);
+  }
+  
+  // pragma MARK: Result<std::optional<KillReason>>
+  using Result_std__optional_KillReason__ = Result<std::optional<KillReason>>;
+  inline Result_std__optional_KillReason__ create_Result_std__optional_KillReason__(std::optional<KillReason> value) noexcept {
+    return Result<std::optional<KillReason>>::withValue(std::move(value));
+  }
+  inline Result_std__optional_KillReason__ create_Result_std__optional_KillReason__(const std::exception_ptr& error) noexcept {
+    return Result<std::optional<KillReason>>::withError(error);
+  }
+  
+  // pragma MARK: std::function<void(const NetworkSnapshot& /* snapshot */)>
+  /**
+   * Specialized version of `std::function<void(const NetworkSnapshot&)>`.
+   */
+  using Func_void_NetworkSnapshot = std::function<void(const NetworkSnapshot& /* snapshot */)>;
+  /**
+   * Wrapper class for a `std::function<void(const NetworkSnapshot& / * snapshot * /)>`, this can be used from Swift.
+   */
+  class Func_void_NetworkSnapshot_Wrapper final {
+  public:
+    explicit Func_void_NetworkSnapshot_Wrapper(std::function<void(const NetworkSnapshot& /* snapshot */)>&& func): _function(std::make_unique<std::function<void(const NetworkSnapshot& /* snapshot */)>>(std::move(func))) {}
+    inline void call(NetworkSnapshot snapshot) const noexcept {
+      _function->operator()(snapshot);
+    }
+  private:
+    std::unique_ptr<std::function<void(const NetworkSnapshot& /* snapshot */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_NetworkSnapshot create_Func_void_NetworkSnapshot(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_NetworkSnapshot_Wrapper wrap_Func_void_NetworkSnapshot(Func_void_NetworkSnapshot value) noexcept {
+    return Func_void_NetworkSnapshot_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::shared_ptr<HybridNetworkProbeSpec>
+  /**
+   * Specialized version of `std::shared_ptr<HybridNetworkProbeSpec>`.
+   */
+  using std__shared_ptr_HybridNetworkProbeSpec_ = std::shared_ptr<HybridNetworkProbeSpec>;
+  std::shared_ptr<HybridNetworkProbeSpec> create_std__shared_ptr_HybridNetworkProbeSpec_(void* NON_NULL swiftUnsafePointer) noexcept;
+  void* NON_NULL get_std__shared_ptr_HybridNetworkProbeSpec_(std__shared_ptr_HybridNetworkProbeSpec_ cppType);
+  
+  // pragma MARK: std::weak_ptr<HybridNetworkProbeSpec>
+  using std__weak_ptr_HybridNetworkProbeSpec_ = std::weak_ptr<HybridNetworkProbeSpec>;
+  inline std__weak_ptr_HybridNetworkProbeSpec_ weakify_std__shared_ptr_HybridNetworkProbeSpec_(const std::shared_ptr<HybridNetworkProbeSpec>& strong) noexcept { return strong; }
+  
+  // pragma MARK: Result<NetworkSnapshot>
+  using Result_NetworkSnapshot_ = Result<NetworkSnapshot>;
+  inline Result_NetworkSnapshot_ create_Result_NetworkSnapshot_(const NetworkSnapshot& value) noexcept {
+    return Result<NetworkSnapshot>::withValue(value);
+  }
+  inline Result_NetworkSnapshot_ create_Result_NetworkSnapshot_(const std::exception_ptr& error) noexcept {
+    return Result<NetworkSnapshot>::withError(error);
+  }
+  
+  // pragma MARK: std::shared_ptr<HybridThermalProbeSpec>
+  /**
+   * Specialized version of `std::shared_ptr<HybridThermalProbeSpec>`.
+   */
+  using std__shared_ptr_HybridThermalProbeSpec_ = std::shared_ptr<HybridThermalProbeSpec>;
+  std::shared_ptr<HybridThermalProbeSpec> create_std__shared_ptr_HybridThermalProbeSpec_(void* NON_NULL swiftUnsafePointer) noexcept;
+  void* NON_NULL get_std__shared_ptr_HybridThermalProbeSpec_(std__shared_ptr_HybridThermalProbeSpec_ cppType);
+  
+  // pragma MARK: std::weak_ptr<HybridThermalProbeSpec>
+  using std__weak_ptr_HybridThermalProbeSpec_ = std::weak_ptr<HybridThermalProbeSpec>;
+  inline std__weak_ptr_HybridThermalProbeSpec_ weakify_std__shared_ptr_HybridThermalProbeSpec_(const std::shared_ptr<HybridThermalProbeSpec>& strong) noexcept { return strong; }
+  
+  // pragma MARK: std::shared_ptr<HybridStorageProbeSpec>
+  /**
+   * Specialized version of `std::shared_ptr<HybridStorageProbeSpec>`.
+   */
+  using std__shared_ptr_HybridStorageProbeSpec_ = std::shared_ptr<HybridStorageProbeSpec>;
+  std::shared_ptr<HybridStorageProbeSpec> create_std__shared_ptr_HybridStorageProbeSpec_(void* NON_NULL swiftUnsafePointer) noexcept;
+  void* NON_NULL get_std__shared_ptr_HybridStorageProbeSpec_(std__shared_ptr_HybridStorageProbeSpec_ cppType);
+  
+  // pragma MARK: std::weak_ptr<HybridStorageProbeSpec>
+  using std__weak_ptr_HybridStorageProbeSpec_ = std::weak_ptr<HybridStorageProbeSpec>;
+  inline std__weak_ptr_HybridStorageProbeSpec_ weakify_std__shared_ptr_HybridStorageProbeSpec_(const std::shared_ptr<HybridStorageProbeSpec>& strong) noexcept { return strong; }
+  
+  // pragma MARK: std::optional<ThermalState>
+  /**
+   * Specialized version of `std::optional<ThermalState>`.
+   */
+  using std__optional_ThermalState_ = std::optional<ThermalState>;
+  inline std::optional<ThermalState> create_std__optional_ThermalState_(const ThermalState& value) noexcept {
+    return std::optional<ThermalState>(value);
+  }
+  inline bool has_value_std__optional_ThermalState_(const std::optional<ThermalState>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline ThermalState get_std__optional_ThermalState_(const std::optional<ThermalState>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::shared_ptr<Promise<VitalsSnapshot>>
+  /**
+   * Specialized version of `std::shared_ptr<Promise<VitalsSnapshot>>`.
+   */
+  using std__shared_ptr_Promise_VitalsSnapshot__ = std::shared_ptr<Promise<VitalsSnapshot>>;
+  inline std::shared_ptr<Promise<VitalsSnapshot>> create_std__shared_ptr_Promise_VitalsSnapshot__() noexcept {
+    return Promise<VitalsSnapshot>::create();
+  }
+  inline PromiseHolder<VitalsSnapshot> wrap_std__shared_ptr_Promise_VitalsSnapshot__(std::shared_ptr<Promise<VitalsSnapshot>> promise) noexcept {
+    return PromiseHolder<VitalsSnapshot>(std::move(promise));
+  }
+  
+  // pragma MARK: std::function<void(const VitalsSnapshot& /* result */)>
+  /**
+   * Specialized version of `std::function<void(const VitalsSnapshot&)>`.
+   */
+  using Func_void_VitalsSnapshot = std::function<void(const VitalsSnapshot& /* result */)>;
+  /**
+   * Wrapper class for a `std::function<void(const VitalsSnapshot& / * result * /)>`, this can be used from Swift.
+   */
+  class Func_void_VitalsSnapshot_Wrapper final {
+  public:
+    explicit Func_void_VitalsSnapshot_Wrapper(std::function<void(const VitalsSnapshot& /* result */)>&& func): _function(std::make_unique<std::function<void(const VitalsSnapshot& /* result */)>>(std::move(func))) {}
+    inline void call(VitalsSnapshot result) const noexcept {
+      _function->operator()(result);
+    }
+  private:
+    std::unique_ptr<std::function<void(const VitalsSnapshot& /* result */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_VitalsSnapshot create_Func_void_VitalsSnapshot(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_VitalsSnapshot_Wrapper wrap_Func_void_VitalsSnapshot(Func_void_VitalsSnapshot value) noexcept {
+    return Func_void_VitalsSnapshot_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::function<void(const std::exception_ptr& /* error */)>
+  /**
+   * Specialized version of `std::function<void(const std::exception_ptr&)>`.
+   */
+  using Func_void_std__exception_ptr = std::function<void(const std::exception_ptr& /* error */)>;
+  /**
+   * Wrapper class for a `std::function<void(const std::exception_ptr& / * error * /)>`, this can be used from Swift.
+   */
+  class Func_void_std__exception_ptr_Wrapper final {
+  public:
+    explicit Func_void_std__exception_ptr_Wrapper(std::function<void(const std::exception_ptr& /* error */)>&& func): _function(std::make_unique<std::function<void(const std::exception_ptr& /* error */)>>(std::move(func))) {}
+    inline void call(std::exception_ptr error) const noexcept {
+      _function->operator()(error);
+    }
+  private:
+    std::unique_ptr<std::function<void(const std::exception_ptr& /* error */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_std__exception_ptr create_Func_void_std__exception_ptr(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_std__exception_ptr_Wrapper wrap_Func_void_std__exception_ptr(Func_void_std__exception_ptr value) noexcept {
+    return Func_void_std__exception_ptr_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::optional<std::string>
+  /**
+   * Specialized version of `std::optional<std::string>`.
+   */
+  using std__optional_std__string_ = std::optional<std::string>;
+  inline std::optional<std::string> create_std__optional_std__string_(const std::string& value) noexcept {
+    return std::optional<std::string>(value);
+  }
+  inline bool has_value_std__optional_std__string_(const std::optional<std::string>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::string get_std__optional_std__string_(const std::optional<std::string>& optional) noexcept {
+    return optional.value();
+  }
+  
   // pragma MARK: std::shared_ptr<HybridNitroVitalsSpec>
   /**
    * Specialized version of `std::shared_ptr<HybridNitroVitalsSpec>`.
@@ -39,13 +408,105 @@ namespace margelo::nitro::nitrovitals::bridge::swift {
   using std__weak_ptr_HybridNitroVitalsSpec_ = std::weak_ptr<HybridNitroVitalsSpec>;
   inline std__weak_ptr_HybridNitroVitalsSpec_ weakify_std__shared_ptr_HybridNitroVitalsSpec_(const std::shared_ptr<HybridNitroVitalsSpec>& strong) noexcept { return strong; }
   
-  // pragma MARK: Result<double>
-  using Result_double_ = Result<double>;
-  inline Result_double_ create_Result_double_(double value) noexcept {
-    return Result<double>::withValue(std::move(value));
+  // pragma MARK: Result<VitalsSnapshot>
+  using Result_VitalsSnapshot_ = Result<VitalsSnapshot>;
+  inline Result_VitalsSnapshot_ create_Result_VitalsSnapshot_(const VitalsSnapshot& value) noexcept {
+    return Result<VitalsSnapshot>::withValue(value);
   }
-  inline Result_double_ create_Result_double_(const std::exception_ptr& error) noexcept {
-    return Result<double>::withError(error);
+  inline Result_VitalsSnapshot_ create_Result_VitalsSnapshot_(const std::exception_ptr& error) noexcept {
+    return Result<VitalsSnapshot>::withError(error);
+  }
+  
+  // pragma MARK: Result<std::shared_ptr<Promise<VitalsSnapshot>>>
+  using Result_std__shared_ptr_Promise_VitalsSnapshot___ = Result<std::shared_ptr<Promise<VitalsSnapshot>>>;
+  inline Result_std__shared_ptr_Promise_VitalsSnapshot___ create_Result_std__shared_ptr_Promise_VitalsSnapshot___(const std::shared_ptr<Promise<VitalsSnapshot>>& value) noexcept {
+    return Result<std::shared_ptr<Promise<VitalsSnapshot>>>::withValue(value);
+  }
+  inline Result_std__shared_ptr_Promise_VitalsSnapshot___ create_Result_std__shared_ptr_Promise_VitalsSnapshot___(const std::exception_ptr& error) noexcept {
+    return Result<std::shared_ptr<Promise<VitalsSnapshot>>>::withError(error);
+  }
+  
+  // pragma MARK: std::shared_ptr<Promise<bool>>
+  /**
+   * Specialized version of `std::shared_ptr<Promise<bool>>`.
+   */
+  using std__shared_ptr_Promise_bool__ = std::shared_ptr<Promise<bool>>;
+  inline std::shared_ptr<Promise<bool>> create_std__shared_ptr_Promise_bool__() noexcept {
+    return Promise<bool>::create();
+  }
+  inline PromiseHolder<bool> wrap_std__shared_ptr_Promise_bool__(std::shared_ptr<Promise<bool>> promise) noexcept {
+    return PromiseHolder<bool>(std::move(promise));
+  }
+  
+  // pragma MARK: std::function<void(bool /* result */)>
+  /**
+   * Specialized version of `std::function<void(bool)>`.
+   */
+  using Func_void_bool = std::function<void(bool /* result */)>;
+  /**
+   * Wrapper class for a `std::function<void(bool / * result * /)>`, this can be used from Swift.
+   */
+  class Func_void_bool_Wrapper final {
+  public:
+    explicit Func_void_bool_Wrapper(std::function<void(bool /* result */)>&& func): _function(std::make_unique<std::function<void(bool /* result */)>>(std::move(func))) {}
+    inline void call(bool result) const noexcept {
+      _function->operator()(result);
+    }
+  private:
+    std::unique_ptr<std::function<void(bool /* result */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_bool create_Func_void_bool(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_bool_Wrapper wrap_Func_void_bool(Func_void_bool value) noexcept {
+    return Func_void_bool_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: Result<StorageSnapshot>
+  using Result_StorageSnapshot_ = Result<StorageSnapshot>;
+  inline Result_StorageSnapshot_ create_Result_StorageSnapshot_(const StorageSnapshot& value) noexcept {
+    return Result<StorageSnapshot>::withValue(value);
+  }
+  inline Result_StorageSnapshot_ create_Result_StorageSnapshot_(const std::exception_ptr& error) noexcept {
+    return Result<StorageSnapshot>::withError(error);
+  }
+  
+  // pragma MARK: Result<std::shared_ptr<Promise<bool>>>
+  using Result_std__shared_ptr_Promise_bool___ = Result<std::shared_ptr<Promise<bool>>>;
+  inline Result_std__shared_ptr_Promise_bool___ create_Result_std__shared_ptr_Promise_bool___(const std::shared_ptr<Promise<bool>>& value) noexcept {
+    return Result<std::shared_ptr<Promise<bool>>>::withValue(value);
+  }
+  inline Result_std__shared_ptr_Promise_bool___ create_Result_std__shared_ptr_Promise_bool___(const std::exception_ptr& error) noexcept {
+    return Result<std::shared_ptr<Promise<bool>>>::withError(error);
+  }
+  
+  // pragma MARK: std::function<void(const ThermalSnapshot& /* snapshot */)>
+  /**
+   * Specialized version of `std::function<void(const ThermalSnapshot&)>`.
+   */
+  using Func_void_ThermalSnapshot = std::function<void(const ThermalSnapshot& /* snapshot */)>;
+  /**
+   * Wrapper class for a `std::function<void(const ThermalSnapshot& / * snapshot * /)>`, this can be used from Swift.
+   */
+  class Func_void_ThermalSnapshot_Wrapper final {
+  public:
+    explicit Func_void_ThermalSnapshot_Wrapper(std::function<void(const ThermalSnapshot& /* snapshot */)>&& func): _function(std::make_unique<std::function<void(const ThermalSnapshot& /* snapshot */)>>(std::move(func))) {}
+    inline void call(ThermalSnapshot snapshot) const noexcept {
+      _function->operator()(snapshot);
+    }
+  private:
+    std::unique_ptr<std::function<void(const ThermalSnapshot& /* snapshot */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_ThermalSnapshot create_Func_void_ThermalSnapshot(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_ThermalSnapshot_Wrapper wrap_Func_void_ThermalSnapshot(Func_void_ThermalSnapshot value) noexcept {
+    return Func_void_ThermalSnapshot_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: Result<ThermalSnapshot>
+  using Result_ThermalSnapshot_ = Result<ThermalSnapshot>;
+  inline Result_ThermalSnapshot_ create_Result_ThermalSnapshot_(const ThermalSnapshot& value) noexcept {
+    return Result<ThermalSnapshot>::withValue(value);
+  }
+  inline Result_ThermalSnapshot_ create_Result_ThermalSnapshot_(const std::exception_ptr& error) noexcept {
+    return Result<ThermalSnapshot>::withError(error);
   }
 
 } // namespace margelo::nitro::nitrovitals::bridge::swift

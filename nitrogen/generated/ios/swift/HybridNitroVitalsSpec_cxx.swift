@@ -121,18 +121,92 @@ open class HybridNitroVitalsSpec_cxx {
   }
 
   // Properties
+  public final var memory: bridge.std__shared_ptr_HybridMemoryProbeSpec_ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__shared_ptr_HybridMemoryProbeSpec_ in
+        let __cxxWrapped = self.__implementation.memory.getCxxWrapper()
+        return __cxxWrapped.getCxxPart()
+      }()
+    }
+  }
   
+  public final var thermal: bridge.std__shared_ptr_HybridThermalProbeSpec_ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__shared_ptr_HybridThermalProbeSpec_ in
+        let __cxxWrapped = self.__implementation.thermal.getCxxWrapper()
+        return __cxxWrapped.getCxxPart()
+      }()
+    }
+  }
+  
+  public final var storage: bridge.std__shared_ptr_HybridStorageProbeSpec_ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__shared_ptr_HybridStorageProbeSpec_ in
+        let __cxxWrapped = self.__implementation.storage.getCxxWrapper()
+        return __cxxWrapped.getCxxPart()
+      }()
+    }
+  }
+  
+  public final var battery: bridge.std__shared_ptr_HybridBatteryProbeSpec_ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__shared_ptr_HybridBatteryProbeSpec_ in
+        let __cxxWrapped = self.__implementation.battery.getCxxWrapper()
+        return __cxxWrapped.getCxxPart()
+      }()
+    }
+  }
+  
+  public final var network: bridge.std__shared_ptr_HybridNetworkProbeSpec_ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__shared_ptr_HybridNetworkProbeSpec_ in
+        let __cxxWrapped = self.__implementation.network.getCxxWrapper()
+        return __cxxWrapped.getCxxPart()
+      }()
+    }
+  }
 
   // Methods
   @inline(__always)
-  public final func multiply(a: Double, b: Double) -> bridge.Result_double_ {
+  public final func snapshot() -> bridge.Result_VitalsSnapshot_ {
     do {
-      let __result = try self.__implementation.multiply(a: a, b: b)
+      let __result = try self.__implementation.snapshot()
       let __resultCpp = __result
-      return bridge.create_Result_double_(__resultCpp)
+      return bridge.create_Result_VitalsSnapshot_(__resultCpp)
     } catch (let __error) {
       let __exceptionPtr = __error.toCpp()
-      return bridge.create_Result_double_(__exceptionPtr)
+      return bridge.create_Result_VitalsSnapshot_(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func snapshotAsync(storagePath: bridge.std__optional_std__string_) -> bridge.Result_std__shared_ptr_Promise_VitalsSnapshot___ {
+    do {
+      let __result = try self.__implementation.snapshotAsync(storagePath: { () -> String? in
+        if bridge.has_value_std__optional_std__string_(storagePath) {
+          let __unwrapped = bridge.get_std__optional_std__string_(storagePath)
+          return String(__unwrapped)
+        } else {
+          return nil
+        }
+      }())
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_VitalsSnapshot__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_VitalsSnapshot__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_VitalsSnapshot__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve(__result) })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_VitalsSnapshot___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_VitalsSnapshot___(__exceptionPtr)
     }
   }
 }

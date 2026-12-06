@@ -12,9 +12,50 @@
 // Forward declaration of `HybridNitroVitalsSpec_cxx` to properly resolve imports.
 namespace NitroVitals { class HybridNitroVitalsSpec_cxx; }
 
+// Forward declaration of `HybridMemoryProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridMemoryProbeSpec; }
+// Forward declaration of `HybridThermalProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridThermalProbeSpec; }
+// Forward declaration of `HybridStorageProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridStorageProbeSpec; }
+// Forward declaration of `HybridBatteryProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridBatteryProbeSpec; }
+// Forward declaration of `HybridNetworkProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridNetworkProbeSpec; }
+// Forward declaration of `VitalsSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct VitalsSnapshot; }
+// Forward declaration of `MemorySnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct MemorySnapshot; }
+// Forward declaration of `ThermalSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct ThermalSnapshot; }
+// Forward declaration of `ThermalState` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { enum class ThermalState; }
+// Forward declaration of `StorageSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct StorageSnapshot; }
+// Forward declaration of `BatterySnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct BatterySnapshot; }
+// Forward declaration of `NetworkSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct NetworkSnapshot; }
+// Forward declaration of `NetworkType` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { enum class NetworkType; }
 
-
-
+#include <memory>
+#include "HybridMemoryProbeSpec.hpp"
+#include "HybridThermalProbeSpec.hpp"
+#include "HybridStorageProbeSpec.hpp"
+#include "HybridBatteryProbeSpec.hpp"
+#include "HybridNetworkProbeSpec.hpp"
+#include "VitalsSnapshot.hpp"
+#include "MemorySnapshot.hpp"
+#include "ThermalSnapshot.hpp"
+#include "ThermalState.hpp"
+#include <optional>
+#include "StorageSnapshot.hpp"
+#include <string>
+#include "BatterySnapshot.hpp"
+#include "NetworkSnapshot.hpp"
+#include "NetworkType.hpp"
+#include <NitroModules/Promise.hpp>
 
 #include "NitroVitals-Swift-Cxx-Umbrella.hpp"
 
@@ -62,12 +103,39 @@ namespace margelo::nitro::nitrovitals {
 
   public:
     // Properties
-    
+    inline std::shared_ptr<HybridMemoryProbeSpec> getMemory() noexcept override {
+      auto __result = _swiftPart.getMemory();
+      return __result;
+    }
+    inline std::shared_ptr<HybridThermalProbeSpec> getThermal() noexcept override {
+      auto __result = _swiftPart.getThermal();
+      return __result;
+    }
+    inline std::shared_ptr<HybridStorageProbeSpec> getStorage() noexcept override {
+      auto __result = _swiftPart.getStorage();
+      return __result;
+    }
+    inline std::shared_ptr<HybridBatteryProbeSpec> getBattery() noexcept override {
+      auto __result = _swiftPart.getBattery();
+      return __result;
+    }
+    inline std::shared_ptr<HybridNetworkProbeSpec> getNetwork() noexcept override {
+      auto __result = _swiftPart.getNetwork();
+      return __result;
+    }
 
   public:
     // Methods
-    inline double multiply(double a, double b) override {
-      auto __result = _swiftPart.multiply(std::forward<decltype(a)>(a), std::forward<decltype(b)>(b));
+    inline VitalsSnapshot snapshot() override {
+      auto __result = _swiftPart.snapshot();
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<VitalsSnapshot>> snapshotAsync(const std::optional<std::string>& storagePath) override {
+      auto __result = _swiftPart.snapshotAsync(storagePath);
       if (__result.hasError()) [[unlikely]] {
         std::rethrow_exception(__result.error());
       }

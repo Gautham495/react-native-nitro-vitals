@@ -14,7 +14,13 @@ namespace margelo::nitro::nitrovitals {
     HybridObject::loadHybridMethods();
     // load custom methods/properties
     registerHybrids(this, [](Prototype& prototype) {
-      prototype.registerHybridMethod("multiply", &HybridNitroVitalsSpec::multiply);
+      prototype.registerHybridGetter("memory", &HybridNitroVitalsSpec::getMemory);
+      prototype.registerHybridGetter("thermal", &HybridNitroVitalsSpec::getThermal);
+      prototype.registerHybridGetter("storage", &HybridNitroVitalsSpec::getStorage);
+      prototype.registerHybridGetter("battery", &HybridNitroVitalsSpec::getBattery);
+      prototype.registerHybridGetter("network", &HybridNitroVitalsSpec::getNetwork);
+      prototype.registerHybridMethod("snapshot", &HybridNitroVitalsSpec::snapshot);
+      prototype.registerHybridMethod("snapshotAsync", &HybridNitroVitalsSpec::snapshotAsync);
     });
   }
 

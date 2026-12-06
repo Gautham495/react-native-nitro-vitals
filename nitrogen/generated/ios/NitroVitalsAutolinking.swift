@@ -13,7 +13,7 @@ public final class NitroVitalsAutolinking {
   public typealias bridge = margelo.nitro.nitrovitals.bridge.swift
 
   public static func createNitroVitals() -> bridge.std__shared_ptr_HybridNitroVitalsSpec_ {
-    let hybridObject = NitroVitals()
+    let hybridObject = HybridNitroVitals()
     return { () -> bridge.std__shared_ptr_HybridNitroVitalsSpec_ in
       let __cxxWrapped = hybridObject.getCxxWrapper()
       return __cxxWrapped.getCxxPart()

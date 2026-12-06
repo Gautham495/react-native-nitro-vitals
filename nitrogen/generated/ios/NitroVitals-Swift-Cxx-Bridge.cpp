@@ -8,12 +8,145 @@
 #include "NitroVitals-Swift-Cxx-Bridge.hpp"
 
 // Include C++ implementation defined types
+#include "HybridBatteryProbeSpecSwift.hpp"
+#include "HybridMemoryProbeSpecSwift.hpp"
+#include "HybridNetworkProbeSpecSwift.hpp"
 #include "HybridNitroVitalsSpecSwift.hpp"
+#include "HybridStorageProbeSpecSwift.hpp"
+#include "HybridThermalProbeSpecSwift.hpp"
 #include "NitroVitals-Swift-Cxx-Umbrella.hpp"
 #include <NitroModules/NitroDefines.hpp>
 
 namespace margelo::nitro::nitrovitals::bridge::swift {
 
+  // pragma MARK: std::function<void()>
+  Func_void create_Func_void(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroVitals::Func_void::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)]() mutable -> void {
+      swiftClosure.call();
+    };
+  }
+  
+  // pragma MARK: std::function<void(const BatterySnapshot& /* snapshot */)>
+  Func_void_BatterySnapshot create_Func_void_BatterySnapshot(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroVitals::Func_void_BatterySnapshot::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const BatterySnapshot& snapshot) mutable -> void {
+      swiftClosure.call(snapshot);
+    };
+  }
+  
+  // pragma MARK: std::shared_ptr<HybridBatteryProbeSpec>
+  std::shared_ptr<HybridBatteryProbeSpec> create_std__shared_ptr_HybridBatteryProbeSpec_(void* NON_NULL swiftUnsafePointer) noexcept {
+    NitroVitals::HybridBatteryProbeSpec_cxx swiftPart = NitroVitals::HybridBatteryProbeSpec_cxx::fromUnsafe(swiftUnsafePointer);
+    return std::make_shared<margelo::nitro::nitrovitals::HybridBatteryProbeSpecSwift>(swiftPart);
+  }
+  void* NON_NULL get_std__shared_ptr_HybridBatteryProbeSpec_(std__shared_ptr_HybridBatteryProbeSpec_ cppType) {
+    std::shared_ptr<margelo::nitro::nitrovitals::HybridBatteryProbeSpecSwift> swiftWrapper = std::dynamic_pointer_cast<margelo::nitro::nitrovitals::HybridBatteryProbeSpecSwift>(cppType);
+    #ifdef NITRO_DEBUG
+    if (swiftWrapper == nullptr) [[unlikely]] {
+      throw std::runtime_error("Class \"HybridBatteryProbeSpec\" is not implemented in Swift!");
+    }
+    #endif
+    NitroVitals::HybridBatteryProbeSpec_cxx& swiftPart = swiftWrapper->getSwiftPart();
+    return swiftPart.toUnsafe();
+  }
+  
+  // pragma MARK: std::function<void(const MemorySnapshot& /* snapshot */)>
+  Func_void_MemorySnapshot create_Func_void_MemorySnapshot(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroVitals::Func_void_MemorySnapshot::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const MemorySnapshot& snapshot) mutable -> void {
+      swiftClosure.call(snapshot);
+    };
+  }
+  
+  // pragma MARK: std::shared_ptr<HybridMemoryProbeSpec>
+  std::shared_ptr<HybridMemoryProbeSpec> create_std__shared_ptr_HybridMemoryProbeSpec_(void* NON_NULL swiftUnsafePointer) noexcept {
+    NitroVitals::HybridMemoryProbeSpec_cxx swiftPart = NitroVitals::HybridMemoryProbeSpec_cxx::fromUnsafe(swiftUnsafePointer);
+    return std::make_shared<margelo::nitro::nitrovitals::HybridMemoryProbeSpecSwift>(swiftPart);
+  }
+  void* NON_NULL get_std__shared_ptr_HybridMemoryProbeSpec_(std__shared_ptr_HybridMemoryProbeSpec_ cppType) {
+    std::shared_ptr<margelo::nitro::nitrovitals::HybridMemoryProbeSpecSwift> swiftWrapper = std::dynamic_pointer_cast<margelo::nitro::nitrovitals::HybridMemoryProbeSpecSwift>(cppType);
+    #ifdef NITRO_DEBUG
+    if (swiftWrapper == nullptr) [[unlikely]] {
+      throw std::runtime_error("Class \"HybridMemoryProbeSpec\" is not implemented in Swift!");
+    }
+    #endif
+    NitroVitals::HybridMemoryProbeSpec_cxx& swiftPart = swiftWrapper->getSwiftPart();
+    return swiftPart.toUnsafe();
+  }
+  
+  // pragma MARK: std::function<void(const NetworkSnapshot& /* snapshot */)>
+  Func_void_NetworkSnapshot create_Func_void_NetworkSnapshot(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroVitals::Func_void_NetworkSnapshot::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const NetworkSnapshot& snapshot) mutable -> void {
+      swiftClosure.call(snapshot);
+    };
+  }
+  
+  // pragma MARK: std::shared_ptr<HybridNetworkProbeSpec>
+  std::shared_ptr<HybridNetworkProbeSpec> create_std__shared_ptr_HybridNetworkProbeSpec_(void* NON_NULL swiftUnsafePointer) noexcept {
+    NitroVitals::HybridNetworkProbeSpec_cxx swiftPart = NitroVitals::HybridNetworkProbeSpec_cxx::fromUnsafe(swiftUnsafePointer);
+    return std::make_shared<margelo::nitro::nitrovitals::HybridNetworkProbeSpecSwift>(swiftPart);
+  }
+  void* NON_NULL get_std__shared_ptr_HybridNetworkProbeSpec_(std__shared_ptr_HybridNetworkProbeSpec_ cppType) {
+    std::shared_ptr<margelo::nitro::nitrovitals::HybridNetworkProbeSpecSwift> swiftWrapper = std::dynamic_pointer_cast<margelo::nitro::nitrovitals::HybridNetworkProbeSpecSwift>(cppType);
+    #ifdef NITRO_DEBUG
+    if (swiftWrapper == nullptr) [[unlikely]] {
+      throw std::runtime_error("Class \"HybridNetworkProbeSpec\" is not implemented in Swift!");
+    }
+    #endif
+    NitroVitals::HybridNetworkProbeSpec_cxx& swiftPart = swiftWrapper->getSwiftPart();
+    return swiftPart.toUnsafe();
+  }
+  
+  // pragma MARK: std::shared_ptr<HybridThermalProbeSpec>
+  std::shared_ptr<HybridThermalProbeSpec> create_std__shared_ptr_HybridThermalProbeSpec_(void* NON_NULL swiftUnsafePointer) noexcept {
+    NitroVitals::HybridThermalProbeSpec_cxx swiftPart = NitroVitals::HybridThermalProbeSpec_cxx::fromUnsafe(swiftUnsafePointer);
+    return std::make_shared<margelo::nitro::nitrovitals::HybridThermalProbeSpecSwift>(swiftPart);
+  }
+  void* NON_NULL get_std__shared_ptr_HybridThermalProbeSpec_(std__shared_ptr_HybridThermalProbeSpec_ cppType) {
+    std::shared_ptr<margelo::nitro::nitrovitals::HybridThermalProbeSpecSwift> swiftWrapper = std::dynamic_pointer_cast<margelo::nitro::nitrovitals::HybridThermalProbeSpecSwift>(cppType);
+    #ifdef NITRO_DEBUG
+    if (swiftWrapper == nullptr) [[unlikely]] {
+      throw std::runtime_error("Class \"HybridThermalProbeSpec\" is not implemented in Swift!");
+    }
+    #endif
+    NitroVitals::HybridThermalProbeSpec_cxx& swiftPart = swiftWrapper->getSwiftPart();
+    return swiftPart.toUnsafe();
+  }
+  
+  // pragma MARK: std::shared_ptr<HybridStorageProbeSpec>
+  std::shared_ptr<HybridStorageProbeSpec> create_std__shared_ptr_HybridStorageProbeSpec_(void* NON_NULL swiftUnsafePointer) noexcept {
+    NitroVitals::HybridStorageProbeSpec_cxx swiftPart = NitroVitals::HybridStorageProbeSpec_cxx::fromUnsafe(swiftUnsafePointer);
+    return std::make_shared<margelo::nitro::nitrovitals::HybridStorageProbeSpecSwift>(swiftPart);
+  }
+  void* NON_NULL get_std__shared_ptr_HybridStorageProbeSpec_(std__shared_ptr_HybridStorageProbeSpec_ cppType) {
+    std::shared_ptr<margelo::nitro::nitrovitals::HybridStorageProbeSpecSwift> swiftWrapper = std::dynamic_pointer_cast<margelo::nitro::nitrovitals::HybridStorageProbeSpecSwift>(cppType);
+    #ifdef NITRO_DEBUG
+    if (swiftWrapper == nullptr) [[unlikely]] {
+      throw std::runtime_error("Class \"HybridStorageProbeSpec\" is not implemented in Swift!");
+    }
+    #endif
+    NitroVitals::HybridStorageProbeSpec_cxx& swiftPart = swiftWrapper->getSwiftPart();
+    return swiftPart.toUnsafe();
+  }
+  
+  // pragma MARK: std::function<void(const VitalsSnapshot& /* result */)>
+  Func_void_VitalsSnapshot create_Func_void_VitalsSnapshot(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroVitals::Func_void_VitalsSnapshot::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const VitalsSnapshot& result) mutable -> void {
+      swiftClosure.call(result);
+    };
+  }
+  
+  // pragma MARK: std::function<void(const std::exception_ptr& /* error */)>
+  Func_void_std__exception_ptr create_Func_void_std__exception_ptr(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroVitals::Func_void_std__exception_ptr::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const std::exception_ptr& error) mutable -> void {
+      swiftClosure.call(error);
+    };
+  }
+  
   // pragma MARK: std::shared_ptr<HybridNitroVitalsSpec>
   std::shared_ptr<HybridNitroVitalsSpec> create_std__shared_ptr_HybridNitroVitalsSpec_(void* NON_NULL swiftUnsafePointer) noexcept {
     NitroVitals::HybridNitroVitalsSpec_cxx swiftPart = NitroVitals::HybridNitroVitalsSpec_cxx::fromUnsafe(swiftUnsafePointer);
@@ -28,6 +161,22 @@ namespace margelo::nitro::nitrovitals::bridge::swift {
     #endif
     NitroVitals::HybridNitroVitalsSpec_cxx& swiftPart = swiftWrapper->getSwiftPart();
     return swiftPart.toUnsafe();
+  }
+  
+  // pragma MARK: std::function<void(bool /* result */)>
+  Func_void_bool create_Func_void_bool(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroVitals::Func_void_bool::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](bool result) mutable -> void {
+      swiftClosure.call(result);
+    };
+  }
+  
+  // pragma MARK: std::function<void(const ThermalSnapshot& /* snapshot */)>
+  Func_void_ThermalSnapshot create_Func_void_ThermalSnapshot(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroVitals::Func_void_ThermalSnapshot::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const ThermalSnapshot& snapshot) mutable -> void {
+      swiftClosure.call(snapshot);
+    };
   }
 
 } // namespace margelo::nitro::nitrovitals::bridge::swift

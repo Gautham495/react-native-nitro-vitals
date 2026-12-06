@@ -33,9 +33,19 @@ target_sources(
   # Autolinking Setup
   ../nitrogen/generated/android/nitrovitalsOnLoad.cpp
   # Shared Nitrogen C++ sources
+  ../nitrogen/generated/shared/c++/HybridBatteryProbeSpec.cpp
+  ../nitrogen/generated/shared/c++/HybridMemoryProbeSpec.cpp
+  ../nitrogen/generated/shared/c++/HybridNetworkProbeSpec.cpp
   ../nitrogen/generated/shared/c++/HybridNitroVitalsSpec.cpp
+  ../nitrogen/generated/shared/c++/HybridStorageProbeSpec.cpp
+  ../nitrogen/generated/shared/c++/HybridThermalProbeSpec.cpp
   # Android-specific Nitrogen C++ sources
+  ../nitrogen/generated/android/c++/JHybridBatteryProbeSpec.cpp
+  ../nitrogen/generated/android/c++/JHybridMemoryProbeSpec.cpp
+  ../nitrogen/generated/android/c++/JHybridNetworkProbeSpec.cpp
   ../nitrogen/generated/android/c++/JHybridNitroVitalsSpec.cpp
+  ../nitrogen/generated/android/c++/JHybridStorageProbeSpec.cpp
+  ../nitrogen/generated/android/c++/JHybridThermalProbeSpec.cpp
 )
 
 # From node_modules/react-native/ReactAndroid/cmake-utils/folly-flags.cmake

@@ -1,0 +1,15 @@
+> git -c user.useConfigOnly=true commit --quiet --allow-empty-message --file -
+› lefthook  v2.3.1 · [1mpre-commit[m 
+
+│ types ❯ exit status 2
+  src/__tests__/math.test.ts(2,20): error TS2591: Cannot find name 'node:assert/strict'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.
+  src/__tests__/math.test.ts(3,22): error TS2591: Cannot find name 'node:test'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.
+  src/__tests__/math.test.ts(4,32): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  src/__tests__/math.test.ts(5,30): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  src/__tests__/math.test.ts(6,48): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+
+│ lint ❯ 
+[38;2;56;56;56m────────────────────────────────────[m
+✗ 1 failed · 1 passed · 1.20s
+  ✓ lint · 1.13s
+  ✗ types · 843ms

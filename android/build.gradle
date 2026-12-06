@@ -1,29 +1,6 @@
-buildscript {
-  ext.NitroVitals = [
-    kotlinVersion: "2.0.21",
-    minSdkVersion: 24,
-    compileSdkVersion: 36
-  ]
-
-  ext.getExtOrDefault = { prop ->
-    if (rootProject.ext.has(prop)) {
-      return rootProject.ext.get(prop)
-    }
-
-    return NitroVitals[prop]
-  }
-
-  repositories {
-    google()
-    mavenCentral()
-  }
-
-  dependencies {
-    classpath "com.android.tools.build:gradle:8.7.2"
-    // noinspection DifferentKotlinGradleVersion
-    classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${getExtOrDefault('kotlinVersion')}"
-  }
-}
+// Mirrors the react-native-nitro-modules library template. No plugin versions
+// are pinned here: inside an app, the Android Gradle Plugin and Kotlin plugin
+// come from the app's root build.
 
 def reactNativeArchitectures() {
   def value = rootProject.getProperties().get("reactNativeArchitectures")
@@ -31,43 +8,43 @@ def reactNativeArchitectures() {
 }
 
 apply plugin: "com.android.library"
+apply plugin: "org.jetbrains.kotlin.android"
+apply from: "../nitrogen/generated/android/nitrovitals+autolinking.gradle"
+apply plugin: "com.facebook.react"
 
-if (project.extensions.findByName("kotlin") == null) {
-  apply plugin: "kotlin-android"
+react {
+  jsRootDir = file("../src/")
+  libraryName = "NitroVitalsSpec"
+  codegenJavaPackageName = "com.margelo.nitro.nitrovitals"
 }
 
-apply from: '../nitrogen/generated/android/nitrovitals+autolinking.gradle'
+def getExtOrDefault(name) {
+  return rootProject.ext.has(name) ? rootProject.ext.get(name) : project.properties["NitroVitals_" + name]
+}
 
-apply plugin: "com.facebook.react"
+def getExtOrIntegerDefault(name) {
+  return rootProject.ext.has(name) ? rootProject.ext.get(name) : (project.properties["NitroVitals_" + name]).toInteger()
+}
 
 android {
   namespace "com.margelo.nitro.nitrovitals"
 
-  compileSdkVersion getExtOrDefault("compileSdkVersion")
+  ndkVersion getExtOrDefault("ndkVersion")
+  compileSdkVersion getExtOrIntegerDefault("compileSdkVersion")
 
   defaultConfig {
-    minSdkVersion getExtOrDefault("minSdkVersion")
+    // Fixed, not inherited: StorageManager.getAllocatableBytes needs API 26.
+    // An app with a lower minSdk fails at manifest merge instead of at runtime.
+    minSdkVersion 26
+    targetSdkVersion getExtOrIntegerDefault("targetSdkVersion")
 
     externalNativeBuild {
       cmake {
         cppFlags "-frtti -fexceptions -Wall -fstack-protector-all"
         arguments "-DANDROID_STL=c++_shared", "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
-        abiFilters (*reactNativeArchitectures())
-
-        buildTypes {
-          debug {
-            cppFlags "-O1 -g"
-          }
-          release {
-            cppFlags "-O2"
-          }
-        }
+        abiFilters(*reactNativeArchitectures())
       }
     }
-  }
-
-  if (rootProject.ext.has("ndkVersion")) {
-    ndkVersion rootProject.ext.ndkVersion
   }
 
   externalNativeBuild {
@@ -76,35 +53,29 @@ android {
     }
   }
 
-  packaging {
-    resources {
-      excludes += [
-        "META-INF",
-        "META-INF/**"
-      ]
-    }
-
-    jniLibs {
-      excludes += [
-        "**/libc++_shared.so",
-        "**/libfbjni.so",
-        "**/libjsi.so",
-        "**/libfolly_json.so",
-        "**/libfolly_runtime.so",
-        "**/libglog.so",
-        "**/libhermes.so",
-        "**/libhermes-executor-debug.so",
-        "**/libhermes_executor.so",
-        "**/libreactnative.so",
-        "**/libreactnativejni.so",
-        "**/libturbomodulejsijni.so",
-        "**/libreact_nativemodule_core.so",
-        "**/libjscexecutor.so"
-      ]
-    }
+  packagingOptions {
+    excludes = [
+      "META-INF",
+      "META-INF/**",
+      "**/libc++_shared.so",
+      "**/libfbjni.so",
+      "**/libjsi.so",
+      "**/libfolly_json.so",
+      "**/libfolly_runtime.so",
+      "**/libglog.so",
+      "**/libhermes.so",
+      "**/libhermes-executor-debug.so",
+      "**/libhermes_executor.so",
+      "**/libreactnative.so",
+      "**/libreactnativejni.so",
+      "**/libturbomodulejsijni.so",
+      "**/libreact_nativemodule_core.so",
+      "**/libjscexecutor.so",
+    ]
   }
 
   buildFeatures {
+    buildConfig true
     prefab true
   }
 
@@ -112,6 +83,11 @@ android {
     sourceCompatibility JavaVersion.VERSION_17
     targetCompatibility JavaVersion.VERSION_17
   }
+}
+
+repositories {
+  google()
+  mavenCentral()
 }
 
 dependencies {

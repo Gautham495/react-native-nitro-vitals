@@ -11,6 +11,7 @@ import androidx.annotation.Keep
 import com.facebook.jni.HybridData
 import com.facebook.proguard.annotations.DoNotStrip
 import dalvik.annotation.optimization.FastNative
+import com.margelo.nitro.core.Promise
 import com.margelo.nitro.core.HybridObject
 
 /**
@@ -26,12 +27,34 @@ import com.margelo.nitro.core.HybridObject
 )
 abstract class HybridNitroVitalsSpec: HybridObject() {
   // Properties
+  @get:DoNotStrip
+  @get:Keep
+  abstract val memory: HybridMemoryProbeSpec
   
+  @get:DoNotStrip
+  @get:Keep
+  abstract val thermal: HybridThermalProbeSpec
+  
+  @get:DoNotStrip
+  @get:Keep
+  abstract val storage: HybridStorageProbeSpec
+  
+  @get:DoNotStrip
+  @get:Keep
+  abstract val battery: HybridBatteryProbeSpec
+  
+  @get:DoNotStrip
+  @get:Keep
+  abstract val network: HybridNetworkProbeSpec
 
   // Methods
   @DoNotStrip
   @Keep
-  abstract fun multiply(a: Double, b: Double): Double
+  abstract fun snapshot(): VitalsSnapshot
+  
+  @DoNotStrip
+  @Keep
+  abstract fun snapshotAsync(storagePath: String?): Promise<VitalsSnapshot>
 
   // Default implementation of `HybridObject.toString()`
   override fun toString(): String {

@@ -1,7 +1,7 @@
 {
   "name": "react-native-nitro-vitals",
   "version": "1.0.0",
-  "description": "TBD",
+  "description": "Device pressure signals (memory, thermal, storage, battery, network) for React Native, so heavy work can be gated before it crashes the app. Built with Nitro Modules.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
@@ -183,5 +183,13 @@
       "vite"
     ],
     "version": "0.63.1"
+  },
+  "codegenConfig": {
+    "name": "NitroVitalsSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.margelo.nitro.nitrovitals"
+    }
   }
 }

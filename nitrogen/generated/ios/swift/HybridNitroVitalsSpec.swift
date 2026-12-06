@@ -10,10 +10,15 @@ import NitroModules
 /// See ``HybridNitroVitalsSpec``
 public protocol HybridNitroVitalsSpec_protocol: HybridObject {
   // Properties
-  
+  var memory: (any HybridMemoryProbeSpec) { get }
+  var thermal: (any HybridThermalProbeSpec) { get }
+  var storage: (any HybridStorageProbeSpec) { get }
+  var battery: (any HybridBatteryProbeSpec) { get }
+  var network: (any HybridNetworkProbeSpec) { get }
 
   // Methods
-  func multiply(a: Double, b: Double) throws -> Double
+  func snapshot() throws -> VitalsSnapshot
+  func snapshotAsync(storagePath: String?) throws -> Promise<VitalsSnapshot>
 }
 
 public extension HybridNitroVitalsSpec_protocol {

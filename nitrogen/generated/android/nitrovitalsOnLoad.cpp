@@ -15,7 +15,17 @@
 #include <fbjni/fbjni.h>
 #include <NitroModules/HybridObjectRegistry.hpp>
 
+#include "JHybridBatteryProbeSpec.hpp"
+#include "JFunc_void.hpp"
+#include "JFunc_void_BatterySnapshot.hpp"
+#include "JHybridMemoryProbeSpec.hpp"
+#include "JFunc_void_MemorySnapshot.hpp"
+#include "JHybridNetworkProbeSpec.hpp"
+#include "JFunc_void_NetworkSnapshot.hpp"
 #include "JHybridNitroVitalsSpec.hpp"
+#include "JHybridStorageProbeSpec.hpp"
+#include "JHybridThermalProbeSpec.hpp"
+#include "JFunc_void_ThermalSnapshot.hpp"
 #include <NitroModules/DefaultConstructableObject.hpp>
 
 namespace margelo::nitro::nitrovitals {
@@ -27,7 +37,7 @@ int initialize(JavaVM* vm) {
 }
 
 struct JHybridNitroVitalsSpecImpl: public jni::JavaClass<JHybridNitroVitalsSpecImpl, JHybridNitroVitalsSpec::JavaPart> {
-  static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/nitrovitals/NitroVitals;";
+  static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/nitrovitals/HybridNitroVitals;";
   static std::shared_ptr<JHybridNitroVitalsSpec> create() {
     static const auto constructorFn = javaClassStatic()->getConstructor<JHybridNitroVitalsSpecImpl::javaobject()>();
     jni::local_ref<JHybridNitroVitalsSpec::JavaPart> javaPart = javaClassStatic()->newObject(constructorFn);
@@ -40,7 +50,17 @@ void registerAllNatives() {
   using namespace margelo::nitro::nitrovitals;
 
   // Register native JNI methods
+  margelo::nitro::nitrovitals::JHybridBatteryProbeSpec::CxxPart::registerNatives();
+  margelo::nitro::nitrovitals::JFunc_void_cxx::registerNatives();
+  margelo::nitro::nitrovitals::JFunc_void_BatterySnapshot_cxx::registerNatives();
+  margelo::nitro::nitrovitals::JHybridMemoryProbeSpec::CxxPart::registerNatives();
+  margelo::nitro::nitrovitals::JFunc_void_MemorySnapshot_cxx::registerNatives();
+  margelo::nitro::nitrovitals::JHybridNetworkProbeSpec::CxxPart::registerNatives();
+  margelo::nitro::nitrovitals::JFunc_void_NetworkSnapshot_cxx::registerNatives();
   margelo::nitro::nitrovitals::JHybridNitroVitalsSpec::CxxPart::registerNatives();
+  margelo::nitro::nitrovitals::JHybridStorageProbeSpec::CxxPart::registerNatives();
+  margelo::nitro::nitrovitals::JHybridThermalProbeSpec::CxxPart::registerNatives();
+  margelo::nitro::nitrovitals::JFunc_void_ThermalSnapshot_cxx::registerNatives();
 
   // Register Nitro Hybrid Objects
   HybridObjectRegistry::registerHybridObjectConstructor(

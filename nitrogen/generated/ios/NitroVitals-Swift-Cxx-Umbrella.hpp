@@ -8,14 +8,63 @@
 #pragma once
 
 // Forward declarations of C++ defined types
+// Forward declaration of `BatterySnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct BatterySnapshot; }
+// Forward declaration of `HybridBatteryProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridBatteryProbeSpec; }
+// Forward declaration of `HybridMemoryProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridMemoryProbeSpec; }
+// Forward declaration of `HybridNetworkProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridNetworkProbeSpec; }
 // Forward declaration of `HybridNitroVitalsSpec` to properly resolve imports.
 namespace margelo::nitro::nitrovitals { class HybridNitroVitalsSpec; }
+// Forward declaration of `HybridStorageProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridStorageProbeSpec; }
+// Forward declaration of `HybridThermalProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridThermalProbeSpec; }
+// Forward declaration of `KillReason` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { enum class KillReason; }
+// Forward declaration of `ListenerSubscription` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct ListenerSubscription; }
+// Forward declaration of `MemorySnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct MemorySnapshot; }
+// Forward declaration of `NetworkSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct NetworkSnapshot; }
+// Forward declaration of `NetworkType` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { enum class NetworkType; }
+// Forward declaration of `StorageSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct StorageSnapshot; }
+// Forward declaration of `ThermalSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct ThermalSnapshot; }
+// Forward declaration of `ThermalState` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { enum class ThermalState; }
+// Forward declaration of `VitalsSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct VitalsSnapshot; }
 
 // Include C++ defined types
+#include "BatterySnapshot.hpp"
+#include "HybridBatteryProbeSpec.hpp"
+#include "HybridMemoryProbeSpec.hpp"
+#include "HybridNetworkProbeSpec.hpp"
 #include "HybridNitroVitalsSpec.hpp"
+#include "HybridStorageProbeSpec.hpp"
+#include "HybridThermalProbeSpec.hpp"
+#include "KillReason.hpp"
+#include "ListenerSubscription.hpp"
+#include "MemorySnapshot.hpp"
+#include "NetworkSnapshot.hpp"
+#include "NetworkType.hpp"
+#include "StorageSnapshot.hpp"
+#include "ThermalSnapshot.hpp"
+#include "ThermalState.hpp"
+#include "VitalsSnapshot.hpp"
+#include <NitroModules/Promise.hpp>
 #include <NitroModules/Result.hpp>
 #include <exception>
+#include <functional>
 #include <memory>
+#include <optional>
+#include <string>
 
 // C++ helpers for Swift
 #include "NitroVitals-Swift-Cxx-Bridge.hpp"
@@ -27,8 +76,18 @@ namespace margelo::nitro::nitrovitals { class HybridNitroVitalsSpec; }
 #include <NitroModules/DateToChronoDate.hpp>
 
 // Forward declarations of Swift defined types
+// Forward declaration of `HybridBatteryProbeSpec_cxx` to properly resolve imports.
+namespace NitroVitals { class HybridBatteryProbeSpec_cxx; }
+// Forward declaration of `HybridMemoryProbeSpec_cxx` to properly resolve imports.
+namespace NitroVitals { class HybridMemoryProbeSpec_cxx; }
+// Forward declaration of `HybridNetworkProbeSpec_cxx` to properly resolve imports.
+namespace NitroVitals { class HybridNetworkProbeSpec_cxx; }
 // Forward declaration of `HybridNitroVitalsSpec_cxx` to properly resolve imports.
 namespace NitroVitals { class HybridNitroVitalsSpec_cxx; }
+// Forward declaration of `HybridStorageProbeSpec_cxx` to properly resolve imports.
+namespace NitroVitals { class HybridStorageProbeSpec_cxx; }
+// Forward declaration of `HybridThermalProbeSpec_cxx` to properly resolve imports.
+namespace NitroVitals { class HybridThermalProbeSpec_cxx; }
 
 // Include Swift defined types
 #if __has_include("NitroVitals-Swift.h")

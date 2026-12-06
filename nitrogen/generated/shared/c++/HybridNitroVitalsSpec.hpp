@@ -13,9 +13,29 @@
 #error NitroModules cannot be found! Are you sure you installed NitroModules properly?
 #endif
 
+// Forward declaration of `HybridMemoryProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridMemoryProbeSpec; }
+// Forward declaration of `HybridThermalProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridThermalProbeSpec; }
+// Forward declaration of `HybridStorageProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridStorageProbeSpec; }
+// Forward declaration of `HybridBatteryProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridBatteryProbeSpec; }
+// Forward declaration of `HybridNetworkProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridNetworkProbeSpec; }
+// Forward declaration of `VitalsSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct VitalsSnapshot; }
 
-
-
+#include <memory>
+#include "HybridMemoryProbeSpec.hpp"
+#include "HybridThermalProbeSpec.hpp"
+#include "HybridStorageProbeSpec.hpp"
+#include "HybridBatteryProbeSpec.hpp"
+#include "HybridNetworkProbeSpec.hpp"
+#include "VitalsSnapshot.hpp"
+#include <NitroModules/Promise.hpp>
+#include <string>
+#include <optional>
 
 namespace margelo::nitro::nitrovitals {
 
@@ -44,11 +64,16 @@ namespace margelo::nitro::nitrovitals {
 
     public:
       // Properties
-      
+      virtual std::shared_ptr<HybridMemoryProbeSpec> getMemory() = 0;
+      virtual std::shared_ptr<HybridThermalProbeSpec> getThermal() = 0;
+      virtual std::shared_ptr<HybridStorageProbeSpec> getStorage() = 0;
+      virtual std::shared_ptr<HybridBatteryProbeSpec> getBattery() = 0;
+      virtual std::shared_ptr<HybridNetworkProbeSpec> getNetwork() = 0;
 
     public:
       // Methods
-      virtual double multiply(double a, double b) = 0;
+      virtual VitalsSnapshot snapshot() = 0;
+      virtual std::shared_ptr<Promise<VitalsSnapshot>> snapshotAsync(const std::optional<std::string>& storagePath) = 0;
 
     protected:
       // Hybrid Setup

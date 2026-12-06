@@ -7,9 +7,64 @@
 
 #include "JHybridNitroVitalsSpec.hpp"
 
+// Forward declaration of `HybridMemoryProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridMemoryProbeSpec; }
+// Forward declaration of `HybridThermalProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridThermalProbeSpec; }
+// Forward declaration of `HybridStorageProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridStorageProbeSpec; }
+// Forward declaration of `HybridBatteryProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridBatteryProbeSpec; }
+// Forward declaration of `HybridNetworkProbeSpec` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { class HybridNetworkProbeSpec; }
+// Forward declaration of `VitalsSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct VitalsSnapshot; }
+// Forward declaration of `MemorySnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct MemorySnapshot; }
+// Forward declaration of `ThermalSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct ThermalSnapshot; }
+// Forward declaration of `ThermalState` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { enum class ThermalState; }
+// Forward declaration of `StorageSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct StorageSnapshot; }
+// Forward declaration of `BatterySnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct BatterySnapshot; }
+// Forward declaration of `NetworkSnapshot` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { struct NetworkSnapshot; }
+// Forward declaration of `NetworkType` to properly resolve imports.
+namespace margelo::nitro::nitrovitals { enum class NetworkType; }
 
-
-
+#include <memory>
+#include "HybridMemoryProbeSpec.hpp"
+#include "JHybridMemoryProbeSpec.hpp"
+#include "HybridThermalProbeSpec.hpp"
+#include "JHybridThermalProbeSpec.hpp"
+#include "HybridStorageProbeSpec.hpp"
+#include "JHybridStorageProbeSpec.hpp"
+#include "HybridBatteryProbeSpec.hpp"
+#include "JHybridBatteryProbeSpec.hpp"
+#include "HybridNetworkProbeSpec.hpp"
+#include "JHybridNetworkProbeSpec.hpp"
+#include "VitalsSnapshot.hpp"
+#include "JVitalsSnapshot.hpp"
+#include "MemorySnapshot.hpp"
+#include "JMemorySnapshot.hpp"
+#include "ThermalSnapshot.hpp"
+#include "JThermalSnapshot.hpp"
+#include "ThermalState.hpp"
+#include <optional>
+#include "JThermalState.hpp"
+#include "StorageSnapshot.hpp"
+#include "JStorageSnapshot.hpp"
+#include <string>
+#include "BatterySnapshot.hpp"
+#include "JBatterySnapshot.hpp"
+#include "NetworkSnapshot.hpp"
+#include "JNetworkSnapshot.hpp"
+#include "NetworkType.hpp"
+#include "JNetworkType.hpp"
+#include <NitroModules/Promise.hpp>
+#include <NitroModules/JPromise.hpp>
 
 namespace margelo::nitro::nitrovitals {
 
@@ -41,13 +96,53 @@ namespace margelo::nitro::nitrovitals {
   }
 
   // Properties
-  
+  std::shared_ptr<HybridMemoryProbeSpec> JHybridNitroVitalsSpec::getMemory() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JHybridMemoryProbeSpec::JavaPart>()>("getMemory");
+    auto __result = method(_javaPart);
+    return __result->getJHybridMemoryProbeSpec();
+  }
+  std::shared_ptr<HybridThermalProbeSpec> JHybridNitroVitalsSpec::getThermal() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JHybridThermalProbeSpec::JavaPart>()>("getThermal");
+    auto __result = method(_javaPart);
+    return __result->getJHybridThermalProbeSpec();
+  }
+  std::shared_ptr<HybridStorageProbeSpec> JHybridNitroVitalsSpec::getStorage() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JHybridStorageProbeSpec::JavaPart>()>("getStorage");
+    auto __result = method(_javaPart);
+    return __result->getJHybridStorageProbeSpec();
+  }
+  std::shared_ptr<HybridBatteryProbeSpec> JHybridNitroVitalsSpec::getBattery() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JHybridBatteryProbeSpec::JavaPart>()>("getBattery");
+    auto __result = method(_javaPart);
+    return __result->getJHybridBatteryProbeSpec();
+  }
+  std::shared_ptr<HybridNetworkProbeSpec> JHybridNitroVitalsSpec::getNetwork() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JHybridNetworkProbeSpec::JavaPart>()>("getNetwork");
+    auto __result = method(_javaPart);
+    return __result->getJHybridNetworkProbeSpec();
+  }
 
   // Methods
-  double JHybridNitroVitalsSpec::multiply(double a, double b) {
-    static const auto method = _javaPart->javaClassStatic()->getMethod<double(double /* a */, double /* b */)>("multiply");
-    auto __result = method(_javaPart, a, b);
-    return __result;
+  VitalsSnapshot JHybridNitroVitalsSpec::snapshot() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JVitalsSnapshot>()>("snapshot");
+    auto __result = method(_javaPart);
+    return __result->toCpp();
+  }
+  std::shared_ptr<Promise<VitalsSnapshot>> JHybridNitroVitalsSpec::snapshotAsync(const std::optional<std::string>& storagePath) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>(jni::alias_ref<jni::JString> /* storagePath */)>("snapshotAsync");
+    auto __result = method(_javaPart, storagePath.has_value() ? jni::make_jstring(storagePath.value()) : nullptr);
+    return [&]() {
+      auto __promise = Promise<VitalsSnapshot>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& __boxedResult) {
+        auto __result = jni::static_ref_cast<JVitalsSnapshot>(__boxedResult);
+        __promise->resolve(__result->toCpp());
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
   }
 
 } // namespace margelo::nitro::nitrovitals
